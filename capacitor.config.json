@@ -1,0 +1,9 @@
+{
+  "appId": "com.skystrike.game",
+  "appName": "SkyStrike",
+  "webDir": "www",
+  "backgroundColor": "#060e1c",
+  "android": {
+    "allowMixedContent": false
+  }
+}
