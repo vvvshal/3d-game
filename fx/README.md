@@ -36,3 +36,35 @@ python3 fx/inject.py        # index.html must be pristine (no marker)
   CSS (joystick scale, button minima, throttle hit area); haptics.
 - **UI**: floating FX button (with FPS) + panel; `window.SKYSTRIKE_FX` API
   with `selfTest()` for in-browser verification.
+
+## v1.1 additions (this update)
+
+- **Tiers retuned**: High/Medium gains raised (bloom/fog/sun); Low gains a
+  lite post chain (bloom + motion + fog glow, lite cloud cover) instead of the
+  zero-overhead direct path, plus a last-resort `postOff` auto-degrade step
+  that fully disables post if FPS still collapses.
+- **FX sliders**: per-effect overrides (bloom / reflection / fog glow / cloud
+  cover / exposure) with tier gain as the Auto baseline + "FX AUTO" reset.
+- **Jet geometry**: stock `e3()` mesh cache rebuilt at tiered density (lathe
+  30/24/20, canopy/nozzle/cone segments) with new merged details: pitot tube,
+  tailhook, drop tanks + pylons. Same helpers/cache, zero extra draw calls.
+- **Textures**: procedural camo liveries (blue/red + panel lines, rivets,
+  grime, tail band, nose number), brushed gunmetal, hull plates + rust +
+  waterline grime, eroded smoke puff sprite.
+- **Ocean**: low-frequency swell layer, second micro-ripple octave pair,
+  glitter-path sparkle toward the sun, wind-stretched foam streaks.
+- **Sky**: second thin cloud layer, high cirrus band, sun-tinted cloud
+  silver linings + blue ambient occlusion in puff shadows.
+- **Clouds**: +12 high-altitude cirrus sprites (High tier only).
+- **Sun shafts**: additive god-ray billboards anchored to the sun (5 High,
+  3 Medium, hidden on Low / last-resort).
+- **Carrier**: Fresnel lens "meatball" + housing, landing floods, masthead
+  strobes, parked deck tractor, cargo crates.
+- **Controls**: Smooth/Balanced/Agile feel presets, separate pitch/roll
+  sensitivity, auto-rudder (roll feeds yaw), hold-to-yaw ◀ ▶ rudder buttons
+  on touch devices.
+- **Panel**: Feel preset, new toggles (sun shafts, auto-rudder, rudder
+  buttons), pitch/roll + 5 FX override sliders, expanded self-test.
+- Tests: `test_logic.js` covers the new tier contract, `SK_EffVal`
+  override semantics, preset ordering; `test_skfx.py` allowlist extended
+  (`dm/e3/fs/qs/t3/Yn/$t/Dn/Fn/Ne/Rn/bo/ki`).

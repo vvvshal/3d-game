@@ -143,7 +143,8 @@ for name in sorted(candidates):
 # expected bundle refs (keep in sync with skfx.js)
 EXPECTED = {"Vi", "Ku", "vx", "wi", "ee", "La", "Eo", "$i", "yn", "jl", "lx", "ce",
             "nr", "lw", "ux", "di", "Re", "Ws", "I", "Ut", "_s", "Qi", "mp", "kn",
-            "E3", "u3", "c3", "P3", "Vt", "Qe", "gm", "mm"}
+            "E3", "u3", "c3", "P3", "Vt", "Qe", "gm", "mm",
+            "$t", "Dn", "Fn", "Ne", "Rn", "Yn", "bo", "dm", "e3", "fs", "ki", "qs", "t3"}
 unexpected = candidates - EXPECTED
 check(not unexpected, "no unexpected bundle refs: %s" % sorted(unexpected) if unexpected else "no unexpected bundle refs")
 check(not (EXPECTED - candidates), "expected refs all used: %s" % sorted(EXPECTED - candidates) if (EXPECTED - candidates) else "expected refs all used")

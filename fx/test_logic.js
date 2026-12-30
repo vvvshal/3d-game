@@ -22,6 +22,7 @@ const sandbox = {
   },
   // dummy bundle bindings so SK_Install wraps succeed harmlessly
   E3: function (s) { return { dummy: s }; },
+  e3: function () { return {}; },
   u3: function () {}, c3: function () {},
   P3: class {},
 };
@@ -62,8 +63,20 @@ check(expo(0.5, 0.6) < 0.5, 'expo tames with sensitivity < 1');
 const T = vm.runInContext('SK_T', sandbox);
 check(T.high.oceanSeg > T.medium.oceanSeg && T.medium.oceanSeg > T.low.oceanSeg, 'ocean segs tiered');
 check(T.high.clouds > T.medium.clouds && T.medium.clouds > T.low.clouds, 'cloud counts tiered');
-check(T.low.bloom === false && T.low.reflection === false && T.low.motion === false, 'low disables heavy fx');
+check(T.low.reflection === false && T.low.samples === 0, 'low disables heavy fx');
+check(T.low.bloom === true && T.low.bloomGain < T.medium.bloomGain, 'low gets lite post');
+check(T.high.bloomGain > T.medium.bloomGain, 'bloom gains tiered');
 check(T.high.samples === 4 && T.low.samples === 0, 'msaa tiered');
+
+// ---- effect values + input presets ----
+vm.runInContext("SK_Store.set('mode','high'); SK_Q.ensure(); SK_Q.setTier('high');", sandbox);
+check(Math.abs(vm.runInContext("SK_EffVal('bloom')", sandbox) - T.high.bloomGain) < 1e-9, 'effval tier gain');
+vm.runInContext("SK_Store.set('bloomOv',0.25);", sandbox);
+check(vm.runInContext("SK_EffVal('bloom')", sandbox) === 0.25, 'effval override wins');
+vm.runInContext("SK_Store.set('bloomOv',null);", sandbox);
+const PRE = vm.runInContext('SK_InputPRE', sandbox);
+check(PRE.smooth.resp < PRE.balanced.resp && PRE.balanced.resp < PRE.aggressive.resp, 'input presets ordered');
+check(vm.runInContext("SK_Btn.yawL", sandbox) === false, 'rudder buttons default off');
 
 // ---- GLSL builders ----
 function glsl(name, call) {
